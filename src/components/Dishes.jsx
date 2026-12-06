@@ -426,6 +426,11 @@ export default function Dishes({ onExploreLocations }) {
                   <span className="absolute top-4 left-4 bg-brand-black/90 backdrop-blur-md text-turmeric-400 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-turmeric-500/50">
                     {dish.badge}
                   </span>
+                  {dish.isStar && (
+                    <span className="absolute bottom-3 left-4 bg-emerald-950/90 backdrop-blur-md text-turmeric-300 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-turmeric-500/50">
+                      🎄 {t('Holiday Pick', 'Món Lễ Hội')}
+                    </span>
+                  )}
                   {/* Price Tag */}
                   <span className="absolute top-4 right-4 bg-turmeric-500 text-brand-black text-xs font-black px-3.5 py-1.5 rounded-full shadow-lg font-mono">
                     {dish.priceShort}

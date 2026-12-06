@@ -39,6 +39,7 @@ function getTabFromHash() {
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState(getTabFromHash);
+  const [festiveEnabled, setFestiveEnabled] = useState(true);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -68,10 +69,15 @@ export default function App() {
     <LanguageProvider>
       <div className="min-h-screen bg-brand-paper font-sans text-stone-900 flex flex-col selection:bg-turmeric-400 selection:text-brand-black">
         {/* Festive Christmas Banner & Snowfall */}
-        <ChristmasOverlay />
+        <ChristmasOverlay festiveEnabled={festiveEnabled} />
 
         {/* Sticky Header with Navigation */}
-        <Header currentTab={currentTab} setCurrentTab={navigateTo} />
+        <Header
+          currentTab={currentTab}
+          setCurrentTab={navigateTo}
+          festiveEnabled={festiveEnabled}
+          onToggleFestive={() => setFestiveEnabled((prev) => !prev)}
+        />
 
         {/* Main Content Area based on currentTab */}
         <main className="flex-grow">

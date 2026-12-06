@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X, Globe, Snowflake } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-export default function Header({ currentTab, setCurrentTab }) {
+const FAIRY_LIGHTS = Array.from({ length: 24 }, (_, i) => ({
+  id: i,
+  delay: `${(i % 5) * 0.45}s`,
+  color: i % 3 === 0 ? 'bg-turmeric-400' : i % 3 === 1 ? 'bg-amber-300' : 'bg-emerald-400',
+}));
+
+export default function Header({ currentTab, setCurrentTab, festiveEnabled = true, onToggleFestive }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, toggleLang, t } = useLanguage();
 
@@ -30,8 +36,16 @@ export default function Header({ currentTab, setCurrentTab }) {
           onClick={() => handleNavClick('home')} 
           className="flex items-center gap-3 flex-shrink-0 text-left group focus:outline-none"
         >
-          <div className="w-11 h-11 rounded-full border border-turmeric-500 overflow-hidden p-0.5 bg-white shadow-md flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-            <img src="/assets/logo.png" alt="Mì Quảng Cô Viên Logo" className="w-full h-full object-contain" />
+          <div className="relative w-11 h-11 rounded-full border border-turmeric-500 overflow-visible p-0.5 bg-white shadow-md flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+            <img src="/assets/logo.png" alt="Mì Quảng Cô Viên Logo" className="w-full h-full object-contain rounded-full" />
+            {festiveEnabled && (
+              <span
+                aria-hidden="true"
+                className="absolute -top-2.5 -right-1.5 text-sm rotate-12 drop-shadow"
+              >
+                🎅
+              </span>
+            )}
           </div>
           <div className="flex flex-col">
             <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-white leading-tight">
@@ -62,7 +76,21 @@ export default function Header({ currentTab, setCurrentTab }) {
         </nav>
 
         {/* Action & Language Switcher */}
-        <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
+        <div className="hidden sm:flex items-center gap-2.5 flex-shrink-0">
+          {onToggleFestive && (
+            <button
+              onClick={onToggleFestive}
+              aria-label={t('Toggle festive effects', 'Bật/tắt hiệu ứng Giáng Sinh')}
+              title={t('Toggle festive effects', 'Bật/tắt hiệu ứng Giáng Sinh')}
+              className={`p-2 rounded-full border transition-all ${
+                festiveEnabled
+                  ? 'border-turmeric-500/60 bg-turmeric-500/15 text-turmeric-300'
+                  : 'border-stone-700 bg-brand-espresso text-stone-400 hover:text-stone-200'
+              }`}
+            >
+              <Snowflake className="w-3.5 h-3.5" />
+            </button>
+          )}
           <button
             onClick={toggleLang}
             aria-label={t('Switch to Vietnamese', 'Chuyển sang Tiếng Anh')}
@@ -122,6 +150,21 @@ export default function Header({ currentTab, setCurrentTab }) {
               {t('Find Hubs', 'Tìm Chi Nhánh')}
             </button>
           </div>
+        </div>
+      )}
+      {/* Twinkling Golden Fairy Lights */}
+      {festiveEnabled && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 right-0 flex justify-around px-2 translate-y-1/2"
+        >
+          {FAIRY_LIGHTS.map((light) => (
+            <span
+              key={light.id}
+              className={`fairy-light w-1.5 h-1.5 rounded-full ${light.color} shadow-[0_0_8px_rgba(251,191,36,0.8)]`}
+              style={{ animationDelay: light.delay }}
+            />
+          ))}
         </div>
       )}
     </header>

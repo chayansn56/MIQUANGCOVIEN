@@ -31,3 +31,56 @@
   animation-iteration-count: infinite;
   will-change: transform;
 }
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.fairy-light {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes santa-fly {
+  0% {
+    transform: translateX(-260px) translateY(0px);
+  }
+  25% {
+    transform: translateX(25vw) translateY(-10px);
+  }
+  50% {
+    transform: translateX(55vw) translateY(6px);
+  }
+  75% {
+    transform: translateX(85vw) translateY(-8px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 260px)) translateY(0px);
+  }
+}
+
+.santa-sleigh {
+  animation: santa-fly 22s linear infinite;
+  will-change: transform;
+}
+
+@keyframes stardust-fade {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -80%) scale(0.2);
+  }
+}
+
+.stardust-particle {
+  animation: stardust-fade 0.7s ease-out forwards;
+}
