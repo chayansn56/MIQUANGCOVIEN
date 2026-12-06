@@ -12,3 +12,22 @@
 .hero-glow {
   background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.15) 0%, rgba(13, 11, 10, 0.95) 75%);
 }
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+  }
+  50% {
+    transform: translateY(50vh) translateX(12px);
+  }
+  100% {
+    transform: translateY(105vh) translateX(-8px);
+  }
+}
+
+.snowflake {
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}

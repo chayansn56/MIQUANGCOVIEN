@@ -10,6 +10,7 @@ import Locations from './components/Locations';
 import Corporate from './components/Corporate';
 import Footer from './components/Footer';
 import ZaloWidget from './components/ZaloWidget';
+import ChristmasOverlay from './components/ChristmasOverlay';
 
 const VALID_TABS = new Set([
   'home',
@@ -66,6 +67,9 @@ export default function App() {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-brand-paper font-sans text-stone-900 flex flex-col selection:bg-turmeric-400 selection:text-brand-black">
+        {/* Festive Christmas Banner & Snowfall */}
+        <ChristmasOverlay />
+
         {/* Sticky Header with Navigation */}
         <Header currentTab={currentTab} setCurrentTab={navigateTo} />
 
