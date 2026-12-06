@@ -18,7 +18,7 @@ export default function Dishes({ onExploreLocations }) {
 
   const categories = [
     { id: 'all', label: 'All Creations' },
-    { id: 'special', label: 'Mì Quảng Đặc Biệt (69K)' },
+    { id: 'special', label: 'Mì Quảng Đặc Biệt' },
     { id: 'traditional', label: 'Mì Quảng Truyền Thống' },
     { id: 'bunchaca', label: 'Bún Chả Cá' },
     { id: 'comga', label: 'Cơm Gà Hội An' },
@@ -431,10 +431,6 @@ export default function Dishes({ onExploreLocations }) {
                       🎄 {t('Holiday Pick', 'Món Lễ Hội')}
                     </span>
                   )}
-                  {/* Price Tag */}
-                  <span className="absolute top-4 right-4 bg-turmeric-500 text-brand-black text-xs font-black px-3.5 py-1.5 rounded-full shadow-lg font-mono">
-                    {dish.priceShort}
-                  </span>
                 </div>
 
                 {/* Dish Information */}
@@ -456,8 +452,8 @@ export default function Dishes({ onExploreLocations }) {
 
                   {/* Card Bottom Meta */}
                   <div className="pt-4 border-t border-stone-100 flex items-center justify-between text-xs">
-                    <span className="text-stone-500 font-mono font-semibold">
-                      {dish.price}
+                    <span className="text-turmeric-700 font-semibold uppercase tracking-wider text-[11px]">
+                      {t('Quick View', 'Xem Chi Tiết')}
                     </span>
                     <span className="inline-flex items-center gap-1 text-emerald-700 font-bold text-[11px] uppercase tracking-wider">
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -597,21 +593,16 @@ export default function Dishes({ onExploreLocations }) {
               </span>
             </div>
             <div className="p-6 sm:p-8">
-              <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
-                <div>
-                  <span className="text-[11px] uppercase font-bold tracking-widest text-turmeric-600 block mb-1">
-                    {selectedDish.protein}
-                  </span>
-                  <h2 id="dish-modal-title" className="font-serif text-3xl font-bold text-stone-900">
-                    {selectedDish.titleVn}
-                  </h2>
-                  <p className="text-sm font-semibold text-stone-500 italic">
-                    {selectedDish.titleEn}
-                  </p>
-                </div>
-                <span className="bg-turmeric-500 text-brand-black text-sm font-black px-4 py-1.5 rounded-full font-mono shadow-sm">
-                  {selectedDish.price}
+              <div className="mb-3">
+                <span className="text-[11px] uppercase font-bold tracking-widest text-turmeric-600 block mb-1">
+                  {selectedDish.protein}
                 </span>
+                <h2 id="dish-modal-title" className="font-serif text-3xl font-bold text-stone-900">
+                  {selectedDish.titleVn}
+                </h2>
+                <p className="text-sm font-semibold text-stone-500 italic">
+                  {selectedDish.titleEn}
+                </p>
               </div>
               <p className="text-stone-600 text-sm leading-relaxed mb-6">
                 {selectedDish.desc}
