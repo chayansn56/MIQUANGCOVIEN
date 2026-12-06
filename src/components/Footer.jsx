@@ -1,14 +1,17 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer({ currentTab, setCurrentTab }) {
+  const { t } = useLanguage();
+
   const navLinks = [
-    { id: 'home', label: 'Home' },
-    { id: 'heritage', label: 'Heritage' },
-    { id: 'craft', label: 'Craft' },
-    { id: 'dishes', label: 'Dishes' },
-    { id: 'leadership', label: 'Leadership' },
-    { id: 'locations', label: 'Locations' },
-    { id: 'corporate', label: 'Corporate' },
+    { id: 'home', label: t('Home', 'Trang Chủ') },
+    { id: 'heritage', label: t('Heritage', 'Di Sản') },
+    { id: 'craft', label: t('Craft', 'Tinh Hoa') },
+    { id: 'dishes', label: t('Dishes', 'Thực Đơn') },
+    { id: 'leadership', label: t('Leadership', 'Lãnh Đạo') },
+    { id: 'locations', label: t('Locations', 'Chi Nhánh') },
+    { id: 'corporate', label: t('Corporate', 'Doanh Nghiệp') },
   ];
 
   const handleNav = (id) => {

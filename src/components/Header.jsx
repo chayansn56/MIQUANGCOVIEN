@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Globe } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Header({ currentTab, setCurrentTab }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { lang, toggleLang, t } = useLanguage();
 
   const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'heritage', label: 'Heritage' },
-    { id: 'craft', label: 'The Craft' },
-    { id: 'dishes', label: 'Dishes' },
-    { id: 'leadership', label: 'Leadership' },
-    { id: 'locations', label: 'Locations' },
-    { id: 'corporate', label: 'Corporate' },
+    { id: 'home', label: t('Home', 'Trang Chủ') },
+    { id: 'heritage', label: t('Heritage', 'Di Sản') },
+    { id: 'craft', label: t('The Craft', 'Tinh Hoa') },
+    { id: 'dishes', label: t('Dishes', 'Thực Đơn') },
+    { id: 'leadership', label: t('Leadership', 'Lãnh Đạo') },
+    { id: 'locations', label: t('Locations', 'Chi Nhánh') },
+    { id: 'corporate', label: t('Corporate', 'Doanh Nghiệp') },
   ];
 
   const handleNavClick = (id) => {
@@ -36,7 +38,7 @@ export default function Header({ currentTab, setCurrentTab }) {
               MÌ QUẢNG CÔ VIÊN
             </span>
             <span className="text-[8px] uppercase tracking-[0.25em] text-turmeric-400 font-bold hidden sm:block">
-              Central Vietnam Heritage
+              {t('Central Vietnam Heritage', 'Di Sản Ẩm Thực Miền Trung')}
             </span>
           </div>
         </button>
@@ -59,13 +61,21 @@ export default function Header({ currentTab, setCurrentTab }) {
           ))}
         </nav>
 
-        {/* Action Button */}
+        {/* Action & Language Switcher */}
         <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
+          <button
+            onClick={toggleLang}
+            aria-label={t('Switch to Vietnamese', 'Chuyển sang Tiếng Anh')}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-stone-700 bg-brand-espresso text-stone-200 hover:border-turmeric-500 hover:text-turmeric-400 text-[11px] font-bold tracking-[0.12em] uppercase transition-all"
+          >
+            <Globe className="w-3.5 h-3.5 text-turmeric-400" />
+            <span>{lang === 'en' ? 'VI' : 'EN'}</span>
+          </button>
           <button
             onClick={() => handleNavClick('locations')}
             className="px-5 py-2 rounded-full bg-turmeric-500 text-brand-black text-[11px] font-bold tracking-[0.15em] uppercase hover:bg-turmeric-400 transition-all duration-300 shadow-md"
           >
-            Find Hubs
+            {t('Find Hubs', 'Tìm Chi Nhánh')}
           </button>
         </div>
 
@@ -97,6 +107,21 @@ export default function Header({ currentTab, setCurrentTab }) {
               {item.label}
             </button>
           ))}
+          <div className="pt-3 border-t border-brand-charcoal flex items-center justify-between">
+            <button
+              onClick={toggleLang}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-stone-700 bg-brand-espresso text-stone-200 text-[11px] font-bold tracking-[0.12em] uppercase"
+            >
+              <Globe className="w-3.5 h-3.5 text-turmeric-400" />
+              <span>{lang === 'en' ? 'Tiếng Việt (VI)' : 'English (EN)'}</span>
+            </button>
+            <button
+              onClick={() => handleNavClick('locations')}
+              className="px-4 py-2 rounded-full bg-turmeric-500 text-brand-black text-[11px] font-bold tracking-[0.12em] uppercase"
+            >
+              {t('Find Hubs', 'Tìm Chi Nhánh')}
+            </button>
+          </div>
         </div>
       )}
     </header>

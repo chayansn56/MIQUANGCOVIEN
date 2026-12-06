@@ -1,7 +1,20 @@
 import React from 'react';
 import { MapPin, Clock, Phone, ExternalLink, ShieldCheck, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+
+function getVietnamHourMinutes() {
+  const now = new Date();
+  const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes();
+  return (utcMinutes + 7 * 60) % (24 * 60);
+}
+
+function isHubOpen(openMinutes, closeMinutes) {
+  const current = getVietnamHourMinutes();
+  return current >= openMinutes && current < closeMinutes;
+}
 
 export default function Locations() {
+  const { t } = useLanguage();
   const hubs = [
     {
       id: 'hub-01',
@@ -10,6 +23,8 @@ export default function Locations() {
       name: 'Long Bình Corporate Headquarters',
       address: '38 Đường 9A, Khu phố Phước Thiện, Phường Long Bình, Thành phố Thủ Đức, TP. Hồ Chí Minh, Vietnam',
       hours: '06:00 AM – 09:30 PM (Seven Days a Week)',
+      openMinutes: 6 * 60,
+      closeMinutes: 21 * 60 + 30,
       mapsUrl: 'https://maps.google.com/?q=38+Đường+9A+Long+Bình+Thủ+Đức',
       notes: 'Serving as the legal and administrative corporate seat of Co Vien Mi Quang Food Trading Company Limited, this location pairs corporate management with a refined dining lounge serving the Long Bình community.',
       isFlagship: false
@@ -21,6 +36,8 @@ export default function Locations() {
       name: 'Nguyễn Xiển Flagship Culinary Hub',
       address: '532 – 542 Nguyễn Xiển, Phường Long Thạnh Mỹ / Long Bình, TP. Thủ Đức, TP. Hồ Chí Minh, Vietnam',
       hours: '06:00 AM – 10:00 PM (Daily Extended Service)',
+      openMinutes: 6 * 60,
+      closeMinutes: 22 * 60,
       hotlines: ['+84 906 404 595', '+84 909 622 967'],
       mapsUrl: 'https://maps.google.com/?q=532+Nguyễn+Xiển+Thủ+Đức',
       image: '/assets/mi-quang-cn3.jpeg',
@@ -34,6 +51,8 @@ export default function Locations() {
       name: 'Nguyễn Quý Đức Hub',
       address: '45 Nguyễn Quý Đức, Phường An Phú, TP. Thủ Đức, TP. Hồ Chí Minh, Vietnam',
       hours: '06:30 AM – 09:30 PM (Daily)',
+      openMinutes: 6 * 60 + 30,
+      closeMinutes: 21 * 60 + 30,
       mapsUrl: 'https://maps.google.com/?q=45+Nguyễn+Quý+Đức+An+Phú+Thủ+Đức',
       notes: 'Situated in the cosmopolitan hub of An Phú, this location delivers the warmth of rural Quảng Nam to urban professionals, expatriates, and traditional food connoisseurs alike.',
       isFlagship: false
@@ -45,14 +64,19 @@ export default function Locations() {
       {/* Editorial Header */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
         <span className="text-xs font-bold tracking-[0.25em] uppercase text-turmeric-600 block mb-3">
-          Culinary Establishments
+          {t('Culinary Establishments', 'Hệ Thống Chi Nhánh')}
         </span>
         <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight mb-6">
-          Our Three Official <br />
-          <span className="italic font-normal text-turmeric-600">Establishments</span>
+          {t('Our Three Official', 'Ba Chi Nhánh Chính Thức')} <br />
+          <span className="italic font-normal text-turmeric-600">
+            {t('Establishments', 'Tại TP. Thủ Đức')}
+          </span>
         </h1>
         <p className="text-stone-600 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
-          Strategically located across Thu Duc City, Ho Chi Minh City to preserve authenticity and ensure prompt service across all metropolitan hubs.
+          {t(
+            'Strategically located across Thu Duc City, Ho Chi Minh City to preserve authenticity and ensure prompt service across all metropolitan hubs.',
+            'Tọa lạc tại các vị trí chiến lược ở TP. Thủ Đức, TP. Hồ Chí Minh nhằm giữ trọn hương vị truyền thống và phục vụ nhanh chóng.'
+          )}
         </p>
       </div>
 

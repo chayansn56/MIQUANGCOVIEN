@@ -1,8 +1,20 @@
-import React, { useState } from 'react';
-import { Disc, Leaf, Flame, ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Disc, Leaf, Flame, ArrowRight, Sparkles, CheckCircle2, Search, X, MapPin } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Dishes({ onExploreLocations }) {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedDish, setSelectedDish] = useState(null);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedDish(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const categories = [
     { id: 'all', label: 'All Creations' },
@@ -296,9 +308,18 @@ export default function Dishes({ onExploreLocations }) {
     }
   ];
 
-  const filteredDishes = activeCategory === 'all'
-    ? dishes
-    : dishes.filter(d => d.category === activeCategory);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredDishes = dishes.filter((d) => {
+    const matchesCategory = activeCategory === 'all' || d.category === activeCategory;
+    if (!matchesCategory) return false;
+    if (!normalizedQuery) return true;
+    return (
+      d.titleVn.toLowerCase().includes(normalizedQuery) ||
+      d.titleEn.toLowerCase().includes(normalizedQuery) ||
+      d.protein.toLowerCase().includes(normalizedQuery) ||
+      d.desc.toLowerCase().includes(normalizedQuery)
+    );
+  });
 
   return (
     <div className="bg-brand-paper min-h-screen">
@@ -318,9 +339,9 @@ export default function Dishes({ onExploreLocations }) {
         </div>
       </section>
 
-      {/* Category Filter Tabs */}
+      {/* Category Filter Tabs & Search */}
       <div className="sticky top-20 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 py-4 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <nav className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" aria-label="Dishes Category Filter">
             {categories.map((cat) => (
               <button
@@ -336,6 +357,28 @@ export default function Dishes({ onExploreLocations }) {
               </button>
             ))}
           </nav>
+
+          {/* Search Input */}
+          <div className="relative w-full lg:w-72 flex-shrink-0">
+            <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t('Search dishes, ingredients...', 'Tìm món ăn, nguyên liệu...')}
+              aria-label={t('Search dishes', 'Tìm kiếm món ăn')}
+              className="w-full pl-10 pr-9 py-2 rounded-full border border-stone-200 bg-stone-50 text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-turmeric-500 focus:bg-white transition-colors"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                aria-label={t('Clear search', 'Xóa tìm kiếm')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -344,14 +387,31 @@ export default function Dishes({ onExploreLocations }) {
         
         {/* Render Dish Cards */}
         {activeCategory !== 'extras' && (
+          filteredDishes.length === 0 ? (
+            <div className="text-center py-16 px-4 bg-white rounded-3xl border border-stone-200">
+              <p className="font-serif text-2xl text-stone-800 mb-2">
+                {t('No matching dishes found', 'Không tìm thấy món ăn phù hợp')}
+              </p>
+              <p className="text-stone-500 text-sm mb-6">
+                {t('Try a different keyword or reset your filters.', 'Thử từ khóa khác hoặc đặt lại bộ lọc.')}
+              </p>
+              <button
+                onClick={() => { setSearchQuery(''); setActiveCategory('all'); }}
+                className="px-6 py-2.5 rounded-full bg-turmeric-500 text-brand-black text-xs font-bold uppercase tracking-wider hover:bg-turmeric-400 transition-colors"
+              >
+                {t('Reset Filters', 'Đặt Lại Bộ Lọc')}
+              </button>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredDishes.map((dish) => (
               <article
                 key={dish.id}
-                className={`bg-white rounded-3xl overflow-hidden transition-all duration-300 flex flex-col justify-between ${
+                onClick={() => setSelectedDish(dish)}
+                className={`cursor-pointer bg-white rounded-3xl overflow-hidden transition-all duration-300 flex flex-col justify-between ${
                   dish.isStar
-                    ? 'border-2 border-turmeric-500 shadow-xl hover:shadow-2xl'
-                    : 'border border-stone-200 shadow-sm hover:border-turmeric-400 hover:shadow-md'
+                    ? 'border-2 border-turmeric-500 shadow-xl hover:shadow-2xl hover:-translate-y-1'
+                    : 'border border-stone-200 shadow-sm hover:border-turmeric-400 hover:shadow-md hover:-translate-y-1'
                 }`}
               >
                 {/* Authentic Dish Image Header */}
@@ -403,6 +463,7 @@ export default function Dishes({ onExploreLocations }) {
               </article>
             ))}
           </div>
+          )
         )}
 
         {/* Accompaniments & Ritual Section */}
@@ -494,11 +555,82 @@ export default function Dishes({ onExploreLocations }) {
             onClick={onExploreLocations}
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-turmeric-500 text-brand-black text-xs font-bold uppercase tracking-[0.2em] hover:bg-turmeric-400 transition-all shadow-xl shadow-amber-950/40"
           >
-            <span>View Hub Locations & Directions</span>
+            <span>{t('View Hub Locations & Directions', 'Xem Địa Chỉ & Chỉ Đường 3 Chi Nhánh')}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </section>
+
+      {/* Quick-View Modal */}
+      {selectedDish && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dish-modal-title"
+          onClick={() => setSelectedDish(null)}
+        >
+          <div
+            className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-stone-200 animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative bg-brand-black aspect-[16/10] flex items-center justify-center p-4">
+              <img
+                src={selectedDish.image}
+                alt={selectedDish.titleVn}
+                className="w-full h-full object-contain"
+              />
+              <button
+                onClick={() => setSelectedDish(null)}
+                aria-label={t('Close modal', 'Đóng')}
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-turmeric-500 hover:text-brand-black flex items-center justify-center transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <span className="absolute top-4 left-4 bg-brand-black/90 text-turmeric-400 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-turmeric-500/50">
+                {selectedDish.badge}
+              </span>
+            </div>
+            <div className="p-6 sm:p-8">
+              <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
+                <div>
+                  <span className="text-[11px] uppercase font-bold tracking-widest text-turmeric-600 block mb-1">
+                    {selectedDish.protein}
+                  </span>
+                  <h2 id="dish-modal-title" className="font-serif text-3xl font-bold text-stone-900">
+                    {selectedDish.titleVn}
+                  </h2>
+                  <p className="text-sm font-semibold text-stone-500 italic">
+                    {selectedDish.titleEn}
+                  </p>
+                </div>
+                <span className="bg-turmeric-500 text-brand-black text-sm font-black px-4 py-1.5 rounded-full font-mono shadow-sm">
+                  {selectedDish.price}
+                </span>
+              </div>
+              <p className="text-stone-600 text-sm leading-relaxed mb-6">
+                {selectedDish.desc}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-stone-100">
+                <span className="inline-flex items-center gap-1.5 text-emerald-700 font-bold text-xs uppercase tracking-wider">
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>{t('Prepared Fresh Daily · Zero Artificial Additives', 'Chế Biến Tươi Mỗi Ngày · Không Phụ Gia')}</span>
+                </span>
+                <button
+                  onClick={() => {
+                    setSelectedDish(null);
+                    onExploreLocations && onExploreLocations();
+                  }}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-brand-black text-white text-xs font-bold uppercase tracking-wider hover:bg-turmeric-500 hover:text-brand-black transition-colors"
+                >
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>{t('Visit Our Hubs', 'Đến Chi Nhánh')}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
