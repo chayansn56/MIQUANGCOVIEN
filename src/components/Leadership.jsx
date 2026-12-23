@@ -18,10 +18,10 @@ export default function Leadership() {
       highlight: false
     },
     {
-      id: 'director',
-      badge: 'Director & Legal Representative',
+      id: 'culinary-custodian',
+      badge: 'Co-Founder & Culinary Custodian',
       name: 'VO THI VIEN',
-      title: 'Director ("Cô Viên")',
+      title: 'Co-Founder ("Cô Viên")',
       initials: 'VV',
       focus: 'The Culinary Soul and Living Recipe Keeper',
       bio: [
@@ -33,9 +33,9 @@ export default function Leadership() {
     },
     {
       id: 'ceo',
-      badge: 'Executive Officer',
+      badge: 'Director & Legal Representative',
       name: 'CHAYAN SONI',
-      title: 'Chief Executive Officer (CEO)',
+      title: 'Director & CEO',
       initials: 'CS',
       focus: 'Modernization, Governance & Strategic Growth',
       bio: [
@@ -59,7 +59,7 @@ export default function Leadership() {
           <span className="italic font-normal text-turmeric-600">Council</span>
         </h1>
         <p className="text-stone-600 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
-          The leadership team behind CO VIEN MI QUANG FOOD TRADING COMPANY LIMITED bridges authentic Vietnamese culinary soul with rigorous international enterprise governance.
+          The leadership team behind MI QUANG CO VIEN FOOD TRADING COMPANY LIMITED bridges authentic Vietnamese culinary soul with rigorous international enterprise governance.
         </p>
       </div>
 

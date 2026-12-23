@@ -3,7 +3,7 @@ import { Building2, Mail, Phone, Check, ShieldCheck, Globe, FileText } from 'luc
 
 export default function Corporate() {
   const statutoryRows = [
-    { label: 'Official Legal Name (English)', value: 'CO VIEN MI QUANG FOOD TRADING COMPANY LIMITED' },
+    { label: 'Official Legal Name (English)', value: 'MI QUANG CO VIEN FOOD TRADING COMPANY LIMITED' },
     { label: 'Official Legal Name (Vietnamese)', value: 'CÔNG TY TNHH THƯƠNG MẠI THỰC PHẨM MÌ QUẢNG CÔ VIÊN' },
     { label: 'Enterprise Code / Tax ID', value: '0319275224', isHighlight: true },
     { label: 'Director & Legal Representative', value: 'VO THI VIEN' },
@@ -44,7 +44,7 @@ export default function Corporate() {
           <span className="italic font-normal text-turmeric-600">Disclosures</span>
         </h1>
         <p className="text-stone-600 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
-          Statutory registrations, governance principles, executive leadership, and official commercial records of CO VIEN MI QUANG FOOD TRADING COMPANY LIMITED.
+          Statutory registrations, governance principles, executive leadership, and official commercial records of MI QUANG CO VIEN FOOD TRADING COMPANY LIMITED.
         </p>
       </div>
 

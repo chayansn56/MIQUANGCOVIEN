@@ -61,13 +61,13 @@ export default function Heritage() {
           </h2>
           <div className="space-y-4 text-stone-700 leading-relaxed text-sm sm:text-base font-light">
             <p>
-              For <strong>Director Vo Thi Vien</strong>, affectionately referred to as <em>Cô Viên</em>, this dish was never just food—it was the living heritage of her mother and grandmothers before her. Growing up immersed in the traditional morning markets and village stone grinders of Central Vietnam, she absorbed the intangible secrets of seasoning balance.
+              For <strong>Co-Founder Vo Thi Vien</strong>, affectionately referred to as <em>Cô Viên</em>, this dish was never just food—it was the living heritage of her mother and grandmothers before her. Growing up immersed in the traditional morning markets and village stone grinders of Central Vietnam, she absorbed the intangible secrets of seasoning balance.
             </p>
             <blockquote className="italic text-stone-800 border-l-4 border-turmeric-500 pl-4 my-4 font-serif text-base sm:text-lg bg-turmeric-50/60 p-4 rounded-r-2xl">
               "In our village, no one ever used artificial seasonings or bouillon cubes. If you wanted richness, you spent hours caramelizing local shallots (<em>củ nén</em>) in cold-pressed peanut oil. If you wanted sweetness, you slow-braised fresh river prawns and free-range meats until their natural juices reduced into gold."
             </blockquote>
             <p>
-              When establishing <strong>CO VIEN MI QUANG FOOD TRADING COMPANY LIMITED</strong>, her cardinal rule was clear: modern commercial expediency would never compromise the ancestral purity of her family recipe.
+              When establishing <strong>MI QUANG CO VIEN FOOD TRADING COMPANY LIMITED</strong>, her cardinal rule was clear: modern commercial expediency would never compromise the ancestral purity of her family recipe.
             </p>
           </div>
         </article>
@@ -85,7 +85,7 @@ export default function Heritage() {
               The formalization of the brand took shape through a unique cross-cultural encounter. <strong>Founder Pran Nath Soni</strong>, recognizing the singular brilliance and global sophistication of Central Vietnamese cuisine, saw an opportunity to bring corporate rigor and international vision to this time-honored craft.
             </p>
             <p>
-              Joined by <strong>CEO Chayan Soni</strong>, the executive team united to build a modern corporate enterprise: establishing certified supply partnerships with sustainable herb growers, securing high-capacity culinary hubs in Thu Duc City, and implementing strict hygienic protocols while keeping every single bowl artisanal.
+              Joined by <strong>Director &amp; CEO Chayan Soni</strong>, the executive team united to build a modern corporate enterprise: establishing certified supply partnerships with sustainable herb growers, securing high-capacity culinary hubs in Thu Duc City, and implementing strict hygienic protocols while keeping every single bowl artisanal.
             </p>
           </div>
         </article>

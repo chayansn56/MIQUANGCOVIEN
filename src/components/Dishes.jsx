@@ -334,7 +334,7 @@ export default function Dishes({ onExploreLocations }) {
             <span className="italic font-normal text-turmeric-400">Culinary Repertoire</span>
           </h1>
           <p className="text-stone-300 text-sm sm:text-base max-w-2xl mx-auto font-light leading-relaxed">
-            Every dish is prepared under the strict supervision of <strong>Director Vo Thi Vien (Cô Viên)</strong>, honoring centuries-old Central Vietnamese culinary integrity with zero artificial additives.
+            Every dish is prepared under the strict supervision of <strong>Co-Founder Vo Thi Vien (Cô Viên)</strong>, honoring centuries-old Central Vietnamese culinary integrity with zero artificial additives.
           </p>
         </div>
       </section>

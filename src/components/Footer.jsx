@@ -34,7 +34,7 @@ export default function Footer({ currentTab, setCurrentTab }) {
                 MÌ QUẢNG CÔ VIÊN
               </span>
               <span className="text-stone-500 text-[11px]">
-                CO VIEN MI QUANG FOOD TRADING CO., LTD. &middot; Tax ID: 0319275224
+                MI QUANG CO VIEN FOOD TRADING CO., LTD. &middot; Tax ID: 0319275224
               </span>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default function Footer({ currentTab, setCurrentTab }) {
         {/* Bottom Disclaimers */}
         <div className="pt-8 border-t border-brand-charcoal/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-stone-500">
           <div>
-            &copy; {new Date().getFullYear()} CO VIEN MI QUANG FOOD TRADING COMPANY LIMITED. All Rights Reserved.
+            &copy; {new Date().getFullYear()} MI QUANG CO VIEN FOOD TRADING COMPANY LIMITED. All Rights Reserved.
           </div>
           <div className="flex items-center gap-6">
             <span>Thu Duc City, Ho Chi Minh City, Vietnam</span>

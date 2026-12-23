@@ -177,7 +177,7 @@ export default function ChristmasOverlay({ festiveEnabled = true }) {
                 Mì Quảng Cô Viên Culinary House
               </p>
               <p className="text-stone-400 text-[11px]">
-                Founder Pran Nath Soni &middot; Director Cô Viên &middot; CEO Chayan Soni
+                Founder Pran Nath Soni &middot; Co-Founder Cô Viên &middot; Director &amp; CEO Chayan Soni
               </p>
             </div>
           </div>

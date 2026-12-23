@@ -37,10 +37,10 @@ export default function Hero({ onExploreHeritage, onExploreLocations }) {
           <p className="text-stone-200 font-normal text-sm sm:text-base leading-relaxed mb-8">
             {t(
               <>
-                Under the visionary leadership of <strong>Founder Pran Nath Soni</strong>, culinary matriarch <strong>Director Vo Thi Vien (Cô Viên)</strong>, and <strong>CEO Chayan Soni</strong>, our culinary house elevates Vietnam&apos;s golden turmeric noodle into a world-class gastronomic experience.
+                Under the visionary leadership of <strong>Founder Pran Nath Soni</strong>, culinary matriarch <strong>Co-Founder Vo Thi Vien (Cô Viên)</strong>, and <strong>Director &amp; CEO Chayan Soni</strong>, our culinary house elevates Vietnam&apos;s golden turmeric noodle into a world-class gastronomic experience.
               </>,
               <>
-                Dưới sự dẫn dắt của <strong>Nhà sáng lập Pran Nath Soni</strong>, nghệ nhân ẩm thực <strong>Giám đốc Võ Thị Viên (Cô Viên)</strong> và <strong>CEO Chayan Soni</strong>, chúng tôi nâng tầm sợi mì nghệ vàng trứ danh thành trải nghiệm ẩm thực đẳng cấp.
+                Dưới sự dẫn dắt của <strong>Nhà sáng lập Pran Nath Soni</strong>, nghệ nhân ẩm thực <strong>Đồng sáng lập Võ Thị Viên (Cô Viên)</strong> và <strong>Giám đốc &amp; CEO Chayan Soni</strong>, chúng tôi nâng tầm sợi mì nghệ vàng trứ danh thành trải nghiệm ẩm thực đẳng cấp.
               </>
             )}
           </p>
